@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista (TREE) -->
+    <record id="view_biblioteca_libro_tree" model="ir.ui.view">
+        <field name="name">biblioteca.libro.tree</field>
+        <field name="model">biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <tree string="Libros">
+                <field name="name"/>
+                <field name="author"/>
+                <field name="category"/>
+                <field name="status" widget="badge" 
+                       decoration-success="status=='disponible'"
+                       decoration-danger="status=='prestado'"
+                       decoration-warning="status=='popular'"/>
+                <field name="available"/>
+                <field name="price"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_biblioteca_libro_form" model="ir.ui.view">
+        <field name="name">biblioteca.libro.form</field>
+        <field name="model">biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <form string="Libro">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="author"/>
+                        <field name="publish_date"/>
+                    </group>
+                    <group string="Detalles Técnicos">
+                        <field name="isbn"/>
+                        <field name="pages"/>
+                        <field name="category"/>
+                        <field name="price"/>
+                    </group>
+                    <group string="Estado">
+                        <field name="available"/>
+                        <field name="status" readonly="1" widget="badge"/>
+                        <field name="borrow_count"/>
+                        <field name="last_borrow_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_biblioteca_libro" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">biblioteca.libro</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menús -->
+    <menuitem id="menu_biblioteca_root" name="Biblioteca" sequence="100"/>
+    <menuitem id="menu_biblioteca_libros" name="Libros" 
+              parent="menu_biblioteca_root" action="action_biblioteca_libro" sequence="10"/>
+</odoo>
+
